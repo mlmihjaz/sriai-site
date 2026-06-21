@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri AI — It's Our AI | Sri Lanka's National AI Platform</title>
+<meta name="description" content="Sri Lanka's first national AI platform — voice-first, multilingual, built for every citizen. Education, Nation, Healthcare, Automation & Research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#07080a; --ink2:#0b0d10; --panel:#0f1216; --panel2:#13171c;
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --jade:#23c19a; --jade-d:#13a583; --jade-soft:rgba(35,193,154,.12);
+  --gold:#e7c275; --gold-d:#cba24c; --gold-soft:rgba(231,194,117,.12);
+  --crimson:#e0685c; --plasma:#a78bfa; --sky:#5cb8e0;
+  --txt:#f3f5f7; --txt2:rgba(243,245,247,.62); --txt3:rgba(243,245,247,.34); --txt4:rgba(243,245,247,.16);
+  --serif:'Instrument Serif',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --maxw:1240px;
+  --r:18px;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px -30px rgba(0,0,0,.8);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--ink);color:var(--txt);
+  overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+::selection{background:rgba(231,194,117,.25);color:#fff}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:#1c2128;border-radius:10px;border:2px solid var(--ink)}
+
+/* ── ambient background ── */
+.bg-wrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+.glow{position:absolute;border-radius:50%;filter:blur(140px);opacity:.5}
+.glow.g1{width:760px;height:760px;background:radial-gradient(circle,rgba(35,193,154,.16),transparent 70%);top:-340px;left:-180px}
+.glow.g2{width:620px;height:620px;background:radial-gradient(circle,rgba(231,194,117,.13),transparent 70%);top:-220px;right:-160px}
+.bg-noise{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.025;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.shell{position:relative;z-index:10}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+/* ── top gold line ── */
+.topline{position:fixed;top:0;left:0;right:0;height:1px;z-index:120;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--jade) 70%,transparent)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .4s}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between}
+nav.scrolled .nav-inner{padding:12px 32px}
+nav.scrolled{background:rgba(7,8,10,.72);backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:34px;height:34px}
+.logo .lt{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.logo .lt b{font-style:italic;font-family:var(--serif);font-weight:400;background:linear-gradient(120deg,var(--jade),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.logo .ls{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.28em;color:var(--txt3);text-transform:uppercase;margin-top:-1px}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;color:var(--txt2);padding:9px 15px;border-radius:9px;transition:.25s}
+.nav-links a:hover{color:var(--txt);background:rgba(255,255,255,.04)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.btn{font-family:inherit;cursor:pointer;border:none;transition:all .25s;font-weight:600;letter-spacing:-.01em}
+.btn-link{font-size:13px;color:var(--txt2);background:none;padding:9px 14px}
+.btn-link:hover{color:var(--txt)}
+.btn-gold{font-size:13.5px;color:#1b1403;background:linear-gradient(180deg,var(--gold),var(--gold-d));padding:11px 22px;border-radius:11px;
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 24px -10px rgba(231,194,117,.6)}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 16px 30px -10px rgba(231,194,117,.8)}
+.btn-ghost{font-size:13.5px;color:var(--txt);background:rgba(255,255,255,.03);border:1px solid var(--line2);padding:10px 20px;border-radius:11px}
+.btn-ghost:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.lang-pill{font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:100px;padding:7px 13px;color:var(--gold);cursor:pointer;letter-spacing:.06em;transition:.25s}
+.lang-pill:hover{border-color:var(--gold)}
+.nav-burger{display:none}
+
+/* ── eyebrow ── */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.eyebrow::before{content:'';width:24px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.eyebrow.ctr{justify-content:center}
+.eyebrow.ctr::after{content:'';width:24px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+
+/* ── display type ── */
+.display{font-weight:800;letter-spacing:-.045em;line-height:.96}
+.serif-em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;
+  background:linear-gradient(120deg,var(--jade),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:160px 32px 110px;position:relative}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:500;color:var(--txt2);
+  background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:100px;padding:8px 16px 8px 10px;margin-bottom:34px;animation:rise .9s both}
+.hero-tag .pin{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--jade);
+  background:var(--jade-soft);border-radius:100px;padding:4px 10px}
+.live{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 0 rgba(35,193,154,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(35,193,154,.5)}70%{box-shadow:0 0 0 7px rgba(35,193,154,0)}100%{box-shadow:0 0 0 0 rgba(35,193,154,0)}}
+.hero h1{font-size:clamp(50px,9vw,118px);margin-bottom:26px}
+.hero h1 .l1{display:block;animation:rise .9s .05s both}
+.hero h1 .l2{display:block;animation:rise .9s .13s both}
+.hero h1 .sub-script{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(17px,2.4vw,26px);letter-spacing:0;color:var(--txt3);margin-top:18px;animation:rise .9s .2s both}
+.hero-lead{font-size:clamp(16px,1.7vw,19px);color:var(--txt2);max-width:560px;line-height:1.65;margin-bottom:44px;animation:rise .9s .27s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+.search-wrap{width:100%;max-width:660px;position:relative;animation:rise .9s .34s both}
+.search-glow{position:absolute;inset:-1px;border-radius:100px;background:linear-gradient(120deg,var(--jade),var(--gold));opacity:0;filter:blur(14px);transition:opacity .4s}
+.search-wrap:focus-within .search-glow{opacity:.4}
+.search{position:relative;display:flex;align-items:center;background:var(--panel);border:1px solid var(--line2);border-radius:100px;padding:7px 7px 7px 24px}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-family:inherit;font-size:16px;padding:14px 0}
+.search input::placeholder{color:var(--txt3)}
+.s-mic,.s-go{width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s;font-size:17px}
+.s-mic{background:rgba(255,255,255,.05);color:var(--txt2);margin-right:4px}
+.s-mic:hover{color:var(--txt)}
+.s-mic.on{background:var(--crimson);color:#fff;animation:ping 1.2s infinite}
+.s-go{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#1b1403;font-weight:800}
+.s-go:hover{transform:scale(1.06)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px;max-width:640px;animation:rise .9s .4s both}
+.chip{font-size:12.5px;font-weight:500;color:var(--txt2);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:100px;padding:8px 15px;cursor:pointer;transition:.25s;font-family:inherit}
+.chip:hover{border-color:var(--jade);color:var(--jade);transform:translateY(-2px)}
+
+.hero-stats{display:flex;gap:54px;margin-top:64px;animation:rise .9s .48s both}
+.hs .n{font-size:34px;font-weight:800;letter-spacing:-.04em;background:linear-gradient(120deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hs .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--txt3);margin-top:6px}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9px;letter-spacing:.25em;color:var(--txt3);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;animation:rise 1s 1s both}
+.scroll-cue i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── section frame ── */
+section{position:relative;padding:130px 0}
+.sec-head{max-width:720px;margin-bottom:64px}
+.sec-head.ctr{margin-left:auto;margin-right:auto;text-align:center}
+.sec-h2{font-size:clamp(34px,5vw,62px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-bottom:20px}
+.sec-p{font-size:17px;color:var(--txt2);line-height:1.7;max-width:580px}
+.sec-head.ctr .sec-p{margin-left:auto;margin-right:auto}
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
+
+/* ── marquee strip ── */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2);overflow:hidden;padding:22px 0}
+.strip-track{display:flex;align-items:center;gap:60px;width:max-content;animation:scroll 38s linear infinite}
+.strip-item{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);white-space:nowrap}
+.strip-item b{color:var(--gold);font-weight:400}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ── card grid ── */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:var(--r);padding:30px;overflow:hidden;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.card::before{content:'';position:absolute;inset:0;border-radius:var(--r);padding:1px;background:linear-gradient(140deg,var(--ca,var(--jade)),transparent 45%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before{opacity:.7}
+.card:hover{transform:translateY(-5px);border-color:transparent;box-shadow:var(--shadow)}
+.card .ic{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:20px;transition:.4s}
+.card:hover .ic{border-color:var(--ca,var(--jade));box-shadow:0 0 30px -8px var(--ca,var(--jade))}
+.card .kx{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--txt3);margin-bottom:9px}
+.card h3{font-size:18.5px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.card p{font-size:13.5px;color:var(--txt2);line-height:1.65}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--txt3);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+.card .go{position:absolute;top:24px;right:24px;color:var(--ca,var(--jade));opacity:0;transform:translate(-6px,6px);transition:.3s;font-size:16px}
+.card:hover .go{opacity:1;transform:none}
+.card.clickable{cursor:pointer}
+
+/* ── tabs ── */
+.tabs{display:inline-flex;gap:4px;background:var(--ink2);border:1px solid var(--line);border-radius:13px;padding:5px;margin-bottom:34px;flex-wrap:wrap}
+.tab{font-family:inherit;font-size:13px;font-weight:600;color:var(--txt2);background:none;border:none;cursor:pointer;padding:10px 18px;border-radius:9px;transition:.25s;white-space:nowrap}
+.tab.active{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:var(--txt);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.tab:not(.active):hover{color:var(--txt)}
+.tab-content{display:none;animation:fade .5s}
+.tab-content.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* subcats */
+.subgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.sub{background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.3s}
+.sub:hover{border-color:var(--line2);transform:translateY(-3px)}
+.sub .si{font-size:22px;margin-bottom:12px}
+.sub h4{font-size:14px;font-weight:700;margin-bottom:10px}
+.sub ul{list-style:none}
+.sub li{font-size:12.5px;color:var(--txt2);padding:4px 0 4px 16px;position:relative}
+.sub li::before{content:'→';position:absolute;left:0;color:var(--ca,var(--jade));font-size:11px}
+
+/* ── how it works ── */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stepc{position:relative;padding:34px 26px;background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:var(--r)}
+.stepc .num{font-family:var(--serif);font-style:italic;font-size:46px;line-height:1;color:var(--txt4);margin-bottom:18px}
+.stepc .si{font-size:26px;margin-bottom:14px}
+.stepc h3{font-size:17px;font-weight:700;margin-bottom:10px}
+.stepc p{font-size:13px;color:var(--txt2);line-height:1.6}
+
+/* ── impact stats ── */
+.bstats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.bstat{padding:38px 30px;background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:var(--r);transition:.4s;position:relative;overflow:hidden}
+.bstat:hover{transform:translateY(-4px);border-color:var(--sc,var(--jade))}
+.bstat .bn{font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--sc,var(--jade));margin-bottom:12px}
+.bstat .bl{font-size:13.5px;color:var(--txt2);line-height:1.5}
+.bstat .bs{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt3);margin-top:12px}
+
+/* ── voice ── */
+.voice{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.voice h2{font-size:clamp(34px,4.5vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-bottom:20px}
+.voice p{font-size:16px;color:var(--txt2);line-height:1.7;margin-bottom:30px;max-width:460px}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:420px}
+.mode{background:var(--ink2);border:1px solid var(--line);border-radius:13px;padding:16px;cursor:pointer;transition:.25s;display:flex;align-items:center;gap:12px}
+.mode .mi{font-size:20px}
+.mode .mt{font-size:13px;font-weight:600}
+.mode.active,.mode:hover{border-color:var(--jade);background:var(--jade-soft)}
+.orbwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.orb{width:210px;height:210px;border-radius:50%;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;font-size:50px;transition:.4s;
+  background:radial-gradient(circle at 35% 30%,rgba(35,193,154,.35),rgba(35,193,154,.04) 62%,transparent);border:1px solid rgba(35,193,154,.3)}
+.orb::before,.orb::after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(35,193,154,.14);animation:opulse 3s ease-in-out infinite}
+.orb::before{inset:-22px}.orb::after{inset:-46px;animation-delay:.6s}
+@keyframes opulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:0}}
+.orb:hover{transform:scale(1.05);box-shadow:0 0 90px -20px var(--jade)}
+.wave{display:flex;align-items:center;gap:4px;height:46px}
+.wave i{width:3px;background:linear-gradient(var(--jade),var(--gold));border-radius:10px;opacity:.35;animation:wv ease-in-out infinite}
+@keyframes wv{0%,100%{height:6px;opacity:.3}50%{height:40px;opacity:1}}
+.orb-st{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--txt3)}
+
+/* ── languages ── */
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.langc{background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:var(--r);padding:34px;text-align:center;cursor:pointer;transition:.35s}
+.langc:hover,.langc.active{border-color:var(--jade);transform:translateY(-4px)}
+.langc .fl{font-size:42px;margin-bottom:16px}
+.langc .nm{font-size:24px;font-weight:700;margin-bottom:8px}
+.langc .sm{font-size:13px;color:var(--txt2)}
+
+/* ── roadmap ── */
+.road{position:relative;padding-top:30px}
+.road .rl{position:absolute;top:38px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,var(--jade),var(--gold),var(--crimson),var(--plasma),var(--sky))}
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.phase{text-align:center;padding:0 8px}
+.pd{width:14px;height:14px;border-radius:50%;margin:0 auto 30px;position:relative;transition:.3s}
+.phase:hover .pd{transform:scale(1.5)}
+.pk{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--txt3);margin-bottom:8px}
+.phase h4{font-size:15px;font-weight:700;margin-bottom:6px}
+.pt{font-family:var(--mono);font-size:11px;color:var(--gold);margin-bottom:12px}
+.phase ul{list-style:none}
+.phase li{font-size:12px;color:var(--txt2);padding:3px 0}
+
+/* ── tech ── */
+.techcols{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.techhead{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:flex;align-items:center;gap:9px;background:var(--ink2);border:1px solid var(--line);border-radius:100px;padding:10px 18px;font-size:13px;font-weight:500;transition:.25s}
+.pill:hover{transform:translateY(-2px);border-color:var(--line2)}
+.pill .d{width:7px;height:7px;border-radius:50%}
+
+/* ── ethics ── */
+.ethics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.eth{background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:var(--r);padding:32px;transition:.35s}
+.eth:hover{transform:translateY(-4px);border-color:var(--line2)}
+.eth .ei{font-size:30px;margin-bottom:16px}
+.eth h3{font-size:17px;font-weight:700;margin-bottom:10px}
+.eth p{font-size:13.5px;color:var(--txt2);line-height:1.65}
+
+/* ── pricing ── */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.tier{position:relative;background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line);border-radius:22px;padding:38px;transition:.4s}
+.tier:hover{transform:translateY(-5px);border-color:var(--line2)}
+.tier.feat{border-color:var(--gold);background:linear-gradient(180deg,rgba(231,194,117,.07),var(--ink2));transform:scale(1.03)}
+.tier.feat:hover{transform:scale(1.03) translateY(-5px)}
+.tier .badge-pop{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#1b1403;padding:5px 16px;border-radius:100px;font-weight:600}
+.tier .tn{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--txt3);margin-bottom:14px}
+.tier .tp{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.tier .tp span{font-size:17px;font-weight:500;color:var(--txt2)}
+.tier .tper{font-size:13px;color:var(--txt3);margin:8px 0 28px}
+.tier ul{list-style:none;margin-bottom:28px}
+.tier li{font-size:13.5px;color:var(--txt2);padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.tier li .ck{color:var(--jade);flex:none;margin-top:2px}
+.tier-btn{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--txt2);font-family:inherit;font-size:13px;font-weight:600;cursor:not-allowed;transition:.25s}
+.tier.feat .tier-btn{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#1b1403;border-color:transparent}
+.soon{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(231,194,117,.25);border-radius:100px;padding:5px 12px;margin-top:14px}
+
+/* ── faq ── */
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.qa{background:var(--ink2);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.3s}
+.qa.open{border-color:var(--line2);background:var(--panel)}
+.q{padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15.5px;font-weight:600}
+.q .cv{color:var(--txt3);transition:.35s;flex:none}
+.qa.open .q .cv{transform:rotate(180deg);color:var(--gold)}
+.a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}
+.qa.open .a{max-height:320px}
+.a-in{padding:0 26px 22px;font-size:14px;color:var(--txt2);line-height:1.75}
+
+/* ── CTA / newsletter ── */
+.cta-box{position:relative;background:linear-gradient(160deg,var(--panel),var(--ink2));border:1px solid var(--line2);border-radius:28px;padding:72px 40px;text-align:center;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(231,194,117,.1),transparent 65%);pointer-events:none}
+.cta-box h2{font-size:clamp(32px,4.5vw,52px);font-weight:800;letter-spacing:-.04em;margin-bottom:16px;position:relative}
+.cta-box p{font-size:16px;color:var(--txt2);margin-bottom:36px;position:relative}
+.nl{display:flex;gap:10px;max-width:480px;margin:0 auto;position:relative}
+.nl input{flex:1;background:var(--ink);border:1px solid var(--line2);border-radius:13px;padding:15px 18px;color:var(--txt);font-family:inherit;font-size:14.5px;outline:none;transition:.25s}
+.nl input:focus{border-color:var(--gold)}
+.nl button{background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#1b1403;border:none;border-radius:13px;padding:15px 26px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;transition:.25s}
+.nl button:hover{transform:translateY(-2px)}
+.nl-note{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--txt3);margin-top:18px;text-transform:uppercase;position:relative}
+
+/* ── footer ── */
+footer{border-top:1px solid var(--line);padding:80px 0 36px;position:relative;z-index:10}
+.f-top{display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr 1fr;gap:44px;margin-bottom:56px}
+.f-brand p{font-size:13.5px;color:var(--txt3);line-height:1.8;max-width:280px;margin-top:18px}
+.socs{display:flex;gap:10px;margin-top:22px}
+.soc{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:.25s;color:var(--txt2)}
+.soc:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.f-col h5{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--txt3);margin-bottom:20px}
+.f-col a{display:block;font-size:13.5px;color:var(--txt2);margin-bottom:12px;transition:.2s}
+.f-col a:hover{color:var(--gold)}
+.f-bot{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.f-bot p{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--txt3)}
+.f-bot .ok{display:flex;align-items:center;gap:8px;color:var(--jade)}
+
+/* ── modal ── */
+.overlay{position:fixed;inset:0;z-index:5000;background:rgba(4,5,7,.8);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:20px}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{position:relative;width:100%;max-width:420px;background:linear-gradient(180deg,var(--panel),var(--ink2));border:1px solid var(--line2);border-radius:24px;padding:46px 40px;transform:translateY(18px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.overlay.open .modal{transform:none}
+.modal::before{content:'';position:absolute;top:0;left:40px;right:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.m-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#1b1403;padding:5px 16px;border-radius:100px;font-weight:600}
+.m-x{position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--txt2);cursor:pointer;font-size:14px;display:grid;place-items:center;transition:.2s}
+.m-x:hover{color:var(--txt);border-color:var(--line2)}
+.m-tabs{display:flex;gap:4px;background:var(--ink);border:1px solid var(--line);border-radius:11px;padding:4px;margin-bottom:28px}
+.mt{flex:1;padding:10px;border-radius:8px;border:none;background:none;color:var(--txt3);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.25s}
+.mt.active{background:rgba(255,255,255,.06);color:var(--txt)}
+.m-title{font-size:24px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-bottom:8px}
+.m-sub{font-size:13px;color:var(--txt2);text-align:center;margin-bottom:28px;line-height:1.6}
+.flbl{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);margin-bottom:8px}
+.fin{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:11px;padding:13px 16px;color:var(--txt);font-family:inherit;font-size:14px;outline:none;margin-bottom:16px;transition:.25s}
+.fin:focus{border-color:var(--gold)}
+.fbtn{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:12px;padding:14px;color:var(--txt3);font-family:inherit;font-size:13px;font-weight:700;cursor:not-allowed;letter-spacing:.04em}
+.m-foot{text-align:center;margin-top:16px}
+
+/* ── notifications ── */
+.notifs{position:fixed;bottom:26px;right:26px;z-index:9000;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.nt{background:rgba(15,18,22,.92);backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:15px;padding:15px 18px;max-width:320px;display:flex;gap:13px;align-items:flex-start;pointer-events:all;cursor:pointer;position:relative;overflow:hidden;animation:ntin .5s cubic-bezier(.2,.8,.2,1) both}
+.nt::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--nc,var(--jade))}
+.nt.out{animation:ntout .4s ease both}
+.nt .nti{font-size:20px}
+.nt .ntt{font-size:13px;font-weight:700;margin-bottom:2px}
+.nt .ntx{font-size:11.5px;color:var(--txt2);line-height:1.5}
+.nt .ntc{background:none;border:none;color:var(--txt3);cursor:pointer;font-size:13px}
+.nt .ntbar{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--nc,var(--jade));transform-origin:left;animation:ntbar linear both}
+@keyframes ntin{from{transform:translateX(120%);opacity:0}to{transform:none;opacity:1}}
+@keyframes ntout{to{transform:translateX(120%);opacity:0}}
+@keyframes ntbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* idea */
+.idea{position:fixed;z-index:8000;background:rgba(15,18,22,.95);backdrop-filter:blur(14px);border:1px solid rgba(231,194,117,.3);border-radius:16px;padding:18px 22px;max-width:280px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:none;cursor:pointer}
+.idea::before{content:'💡';position:absolute;top:-13px;left:18px;font-size:22px}
+.idea .it{font-size:12.5px;color:var(--txt2);line-height:1.6}
+.idea .ic2{display:block;margin-top:8px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:980px){
+  .nav-links{display:none}
+  .nav-burger{display:flex;width:42px;height:42px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--txt);align-items:center;justify-content:center;cursor:pointer;font-size:18px}
+  .voice{grid-template-columns:1fr;gap:50px}
+  .g4,.g3,.bstats,.steps{grid-template-columns:repeat(2,1fr)}
+  .techcols,.langs{grid-template-columns:1fr}
+  .subgrid{grid-template-columns:1fr}
+  .tiers{grid-template-columns:1fr}
+  .tier.feat{transform:none}.tier.feat:hover{transform:translateY(-5px)}
+  .phases{grid-template-columns:repeat(2,1fr);gap:30px}.road .rl{display:none}
+  .f-top{grid-template-columns:1fr 1fr}
+  .ethics{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .container{padding:0 20px}
+  section{padding:90px 0}
+  .g4,.g3,.g2,.bstats,.steps,.phases{grid-template-columns:1fr}
+  .hero-stats{gap:30px;flex-wrap:wrap;justify-content:center}
+  .f-top{grid-template-columns:1fr}
+  .hero{padding-top:130px}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<div class="bg-wrap"><div class="bg-grid"></div><div class="glow g1"></div><div class="glow g2"></div></div>
+<div class="bg-noise"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" stroke="url(#lg)" stroke-width="1.4"/><path d="M8 18 Q18 6 28 18 Q18 30 8 18Z" fill="url(#lg)" opacity=".7"/><circle cx="18" cy="18" r="5" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="36" y2="36"><stop offset="0%" stop-color="#23c19a"/><stop offset="100%" stop-color="#e7c275"/></linearGradient></defs></svg>
+      <div><span class="lt">Sri <b>AI</b></span><span class="ls">It's Our AI</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#education">Education</a></li>
+      <li><a href="#nation">Nation</a></li>
+      <li><a href="#healthcare">Healthcare</a></li>
+      <li><a href="#automation">Automation</a></li>
+      <li><a href="#voice">Voice AI</a></li>
+      <li><a href="#pricing">Plans</a></li>
+    </ul>
+    <div class="nav-r">
+      <button class="lang-pill" id="langToggle" onclick="cycleLang()">🇱🇰 EN</button>
+      <button class="btn btn-link" onclick="openModal('login')">Login</button>
+      <button class="btn btn-gold" onclick="openModal('register')">Get Early Access</button>
+      <button class="nav-burger" onclick="document.querySelector('.nav-links').style.display='flex'">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="shell">
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag"><span class="pin"><span class="live"></span>BETA</span> Sri Lanka's First National AI Platform</div>
+  <h1 class="display">
+    <span class="l1">It's not just AI.</span>
+    <span class="l2"><span class="serif-em">It's our</span> AI.</span>
+    <span class="sub-script">ශ්‍රී AI · எங்கள் AI · Our Nation's Intelligence</span>
+  </h1>
+  <p class="hero-lead">The first AI built for every Sri Lankan — speaking your language, understanding your culture, serving every citizen from Colombo to the villages.</p>
+  <div class="search-wrap">
+    <div class="search-glow"></div>
+    <div class="search">
+      <input id="mainSearch" placeholder="Ask anything in Sinhala, Tamil or English…" autocomplete="off">
+      <button class="s-mic" id="voiceBtn" onclick="toggleVoice()" title="Voice">🎙</button>
+      <button class="s-go" onclick="doSearch()">→</button>
+    </div>
+  </div>
+  <div class="chips" id="chipWrap">
+    <button class="chip" onclick="fillSearch(this)">Create O/L exam paper 📝</button>
+    <button class="chip" onclick="fillSearch(this)">News in Sinhala 🗞</button>
+    <button class="chip" onclick="fillSearch(this)">Nearest government office 🏛</button>
+    <button class="chip" onclick="fillSearch(this)">Write a business email ✉️</button>
+    <button class="chip" onclick="fillSearch(this)">Homework help 📚</button>
+    <button class="chip" onclick="fillSearch(this)">Hospital near me 🏥</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hs"><div class="n" id="s1">0</div><div class="l">AI Modules</div></div>
+    <div class="hs"><div class="n" id="s2">0</div><div class="l">Languages</div></div>
+    <div class="hs"><div class="n" id="s3">0</div><div class="l">Use Cases</div></div>
+    <div class="hs"><div class="n" id="s4">0</div><div class="l">Beta Users</div></div>
+  </div>
+  <div class="scroll-cue">Scroll<i></i></div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-track" id="strip"></div>
+</div>
+
+<!-- IMPACT -->
+<section>
+  <div class="container">
+    <div class="sec-head ctr reveal">
+      <div class="eyebrow ctr">The Opportunity</div>
+      <h2 class="sec-h2">A nation of 22 million,<br>with <span class="serif-em">no AI</span> of its own.</h2>
+    </div>
+    <div class="bstats reveal">
+      <div class="bstat" style="--sc:var(--jade)"><div class="bn" data-count="22" data-suffix="M+">0</div><div class="bl">Citizens with no AI designed for them</div><div class="bs">Population Served</div></div>
+      <div class="bstat" style="--sc:var(--gold)"><div class="bn" data-count="0" data-suffix="">0</div><div class="bl">National AI platforms exist in Sri Lanka today</div><div class="bs">Local Competitors</div></div>
+      <div class="bstat" style="--sc:var(--crimson)"><div class="bn" data-count="73" data-suffix="%">0</div><div class="bl">Mobile-only internet users — no desktop needed</div><div class="bs">Mobile Penetration</div></div>
+      <div class="bstat" style="--sc:var(--plasma)"><div class="bn" data-count="5" data-suffix="+">0</div><div class="bl">Core AI modules from education to healthcare</div><div class="bs">Platform Modules</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- HOW -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Platform Architecture</div>
+      <h2 class="sec-h2">How <span class="serif-em">Sri AI</span> works</h2>
+      <p class="sec-p">Four steps from your voice to a real answer — in the language you actually speak.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="stepc"><div class="num">01</div><div class="si">📱</div><h3>You Speak</h3><p>Open Sri AI on your phone and speak naturally in Sinhala, Tamil, or English — no typing, no keyboard.</p></div>
+      <div class="stepc"><div class="num">02</div><div class="si">🧠</div><h3>AI Understands</h3><p>Our voice-to-voice engine processes your intent, context, and language in real time with local precision.</p></div>
+      <div class="stepc"><div class="num">03</div><div class="si">⚡</div><h3>Module Activates</h3><p>The right module — Education, Nation, Healthcare, Automation, or Research — responds with expertise.</p></div>
+      <div class="stepc"><div class="num">04</div><div class="si">🔊</div><h3>AI Responds</h3><p>Sri AI speaks back in your language — natural, simple, human explanations you can act on immediately.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Module 01 — Education</div>
+      <h2 class="sec-h2">AI for <span class="serif-em">Education</span> 🎓</h2>
+      <p class="sec-p">Equal access from Colombo to rural villages — AI that understands the national syllabus in all three languages.</p>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab active" onclick="switchTab('edu','students')">👨‍🎓 Students</button>
+      <button class="tab" onclick="switchTab('edu','teachers')">👩‍🏫 Teachers</button>
+      <button class="tab" onclick="switchTab('edu','institutions')">🏫 Institutions</button>
+    </div>
+
+    <div id="edu-students" class="tab-content active">
+      <div class="grid g4">
+        <div class="card clickable" style="--ca:var(--jade)" onclick="showIdea(this,'student-tutor')"><div class="ic">🎙</div><div class="kx">EDU · 01</div><h3>24/7 AI Voice Tutor</h3><p>Ask any subject question by voice and get instant explanations in Sinhala, Tamil, or English. No textbook required.</p><div class="tags"><span class="tag">Voice</span><span class="tag">Sinhala</span><span class="tag">Tamil</span></div><div class="go">↗</div></div>
+        <div class="card clickable" style="--ca:var(--jade)" onclick="showIdea(this,'past-papers')"><div class="ic">📄</div><div class="kx">EDU · 02</div><h3>Past Paper Analyzer</h3><p>Describe a past paper question and get detailed step-by-step answers, model essays, and marking strategies.</p><div class="tags"><span class="tag">O/L</span><span class="tag">A/L</span><span class="tag">Papers</span></div><div class="go">↗</div></div>
+        <div class="card clickable" style="--ca:var(--jade)" onclick="showIdea(this,'homework')"><div class="ic">📚</div><div class="kx">EDU · 03</div><h3>Homework Helper</h3><p>Photo or voice-describe your homework. Sri AI breaks it down step by step and explains the reasoning.</p><div class="tags"><span class="tag">All Grades</span><span class="tag">Math</span><span class="tag">Science</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--jade)"><div class="ic">🗺️</div><div class="kx">EDU · 04</div><h3>Personalized Path</h3><p>Sri AI finds your weak areas and builds a custom study plan aligned to the National Syllabus for your stream.</p><div class="tags"><span class="tag">Adaptive</span><span class="tag">Syllabus</span></div><div class="go">↗</div></div>
+      </div>
+      <div class="subgrid">
+        <div class="sub" style="--ca:var(--jade)"><div class="si">🔬</div><h4>Science & Maths</h4><ul><li>Biology, Chemistry, Physics explanations</li><li>Maths problem solving step-by-step</li><li>Diagram & formula voice explanations</li></ul></div>
+        <div class="sub" style="--ca:var(--jade)"><div class="si">📖</div><h4>Languages & Literature</h4><ul><li>Sinhala & Tamil essay writing help</li><li>English comprehension practice</li><li>Grammar correction with explanations</li></ul></div>
+        <div class="sub" style="--ca:var(--jade)"><div class="si">🏛️</div><h4>Humanities & Social Science</h4><ul><li>Sri Lanka history & civics</li><li>Economics, commerce, accounting</li><li>Geography & environmental science</li></ul></div>
+      </div>
+    </div>
+
+    <div id="edu-teachers" class="tab-content">
+      <div class="grid g4">
+        <div class="card" style="--ca:var(--gold)"><div class="ic">📋</div><div class="kx">TCH · 01</div><h3>Lesson Plan Generator</h3><p>Describe your topic and grade. Get a complete, structured lesson plan in minutes — objectives, activities, assessment.</p><div class="tags"><span class="tag">All Subjects</span><span class="tag">Grades 1–13</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--gold)"><div class="ic">📝</div><div class="kx">TCH · 02</div><h3>Exam Paper Creator</h3><p>Auto-generate full papers with MCQ, structured, and essay questions — including marking schemes and model answers.</p><div class="tags"><span class="tag">MCQ</span><span class="tag">Essay</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--gold)"><div class="ic">📊</div><div class="kx">TCH · 03</div><h3>Student Analytics</h3><p>Track class performance, identify struggling students, and get AI recommendations for targeted support.</p><div class="tags"><span class="tag">Analytics</span><span class="tag">Tracking</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--gold)"><div class="ic">✉️</div><div class="kx">TCH · 04</div><h3>Parent Communication</h3><p>AI-drafted parent letters, progress reports, and school communications — professional and multilingual, in seconds.</p><div class="tags"><span class="tag">Letters</span><span class="tag">Reports</span></div><div class="go">↗</div></div>
+      </div>
+    </div>
+
+    <div id="edu-institutions" class="tab-content">
+      <div class="grid g3">
+        <div class="card" style="--ca:var(--plasma)"><div class="ic">🏫</div><div class="kx">INST · 01</div><h3>School-Wide Integration</h3><p>Deploy Sri AI across your entire school — teachers, students, and administrators on one unified platform.</p><div class="tags"><span class="tag">Enterprise</span><span class="tag">Admin</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--plasma)"><div class="ic">🎯</div><div class="kx">INST · 02</div><h3>National Exam Coordination</h3><p>AI-assisted O/L and A/L prep, timetabling, resource allocation, and national results prediction analytics.</p><div class="tags"><span class="tag">O/L</span><span class="tag">A/L</span><span class="tag">Ministry</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--plasma)"><div class="ic">📈</div><div class="kx">INST · 03</div><h3>District-Level Reporting</h3><p>Automated reports for Provincial Education Departments with real-time performance data across all schools.</p><div class="tags"><span class="tag">Provincial</span><span class="tag">Dashboard</span></div><div class="go">↗</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- NATION -->
+<section id="nation">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Module 02 — Nation</div>
+      <h2 class="sec-h2">AI for our <span class="serif-em">Nation</span> 🇱🇰</h2>
+      <p class="sec-p">Sri Lanka's first AI civic intelligence layer — voice news, government guidance, and location-aware emergency support.</p>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab active" onclick="switchTab('nation','news')">📰 Voice News</button>
+      <button class="tab" onclick="switchTab('nation','govt')">🏛️ Government</button>
+      <button class="tab" onclick="switchTab('nation','location')">🗺️ Location</button>
+      <button class="tab" onclick="switchTab('nation','civic')">🗳️ Civic</button>
+    </div>
+
+    <div id="nation-news" class="tab-content active">
+      <div class="grid g4">
+        <div class="card" style="--ca:var(--gold)"><div class="ic">📡</div><div class="kx">NEWS · 01</div><h3>Real-Time Voice News</h3><p>Ask "What's happening in Sri Lanka today?" and get a full summary read aloud in your chosen language.</p><div class="tags"><span class="tag">Live</span><span class="tag">Sinhala</span><span class="tag">Tamil</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--gold)"><div class="ic">🌦️</div><div class="kx">NEWS · 02</div><h3>Weather & Alerts</h3><p>District-level forecasts, flood alerts, road closures, and transport disruptions — by voice, on demand.</p><div class="tags"><span class="tag">Weather</span><span class="tag">Alerts</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--gold)"><div class="ic">🌾</div><div class="kx">NEWS · 03</div><h3>Agriculture & Economy</h3><p>Market prices, crop advisories, fishing conditions, and rural economy news — critical for rural communities.</p><div class="tags"><span class="tag">Farming</span><span class="tag">Market</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--gold)"><div class="ic">📢</div><div class="kx">NEWS · 04</div><h3>Government Announcements</h3><p>Verified official announcements, policy changes, public health notices, and election info — trusted, multilingual.</p><div class="tags"><span class="tag">Official</span><span class="tag">Verified</span></div><div class="go">↗</div></div>
+      </div>
+    </div>
+
+    <div id="nation-govt" class="tab-content">
+      <div class="grid g4">
+        <div class="card" style="--ca:var(--jade)"><div class="ic">🪪</div><div class="kx">GOVT · 01</div><h3>Identity & Documents</h3><p>Step-by-step voice guides for NIC, Passport, Birth & Marriage Certificates, and all national document applications.</p><div class="tags"><span class="tag">NIC</span><span class="tag">Passport</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--jade)"><div class="ic">⚖️</div><div class="kx">GOVT · 02</div><h3>Legal & Court Guidance</h3><p>Court procedures, legal aid info, case status queries, and police complaint filing — in simple, plain language.</p><div class="tags"><span class="tag">Legal Aid</span><span class="tag">Courts</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--jade)"><div class="ic">🚗</div><div class="kx">GOVT · 03</div><h3>Vehicles & Licenses</h3><p>Vehicle registration, license renewal, insurance queries, and revenue license info — all via voice, no counters.</p><div class="tags"><span class="tag">License</span><span class="tag">Registration</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--jade)"><div class="ic">💰</div><div class="kx">GOVT · 04</div><h3>Welfare & Pensions</h3><p>Samurdhi eligibility, pension info, disability allowances, and elder care — help navigating the welfare system.</p><div class="tags"><span class="tag">Samurdhi</span><span class="tag">Pension</span></div><div class="go">↗</div></div>
+      </div>
+    </div>
+
+    <div id="nation-location" class="tab-content">
+      <div class="grid g4">
+        <div class="card" style="--ca:var(--crimson)"><div class="ic">🏥</div><div class="kx">LOC · 01</div><h3>Nearest Healthcare</h3><p>Find the nearest hospital, clinic, pharmacy, or specialist — with hours, directions, and contacts by voice.</p><div class="tags"><span class="tag">Hospitals</span><span class="tag">Pharmacy</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--crimson)"><div class="ic">🚨</div><div class="kx">LOC · 02</div><h3>Emergency SOS</h3><p>One-touch emergency with auto-location sharing to nearest Police, Ambulance, or Fire — with voice guidance.</p><div class="tags"><span class="tag">Emergency</span><span class="tag">GPS</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--crimson)"><div class="ic">🏛️</div><div class="kx">LOC · 03</div><h3>Government Offices</h3><p>Find Divisional Secretariats, Grama Niladhari offices, and all government buildings near you with maps.</p><div class="tags"><span class="tag">DS Office</span><span class="tag">Grama Seva</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--crimson)"><div class="ic">🚌</div><div class="kx">LOC · 04</div><h3>Public Transport</h3><p>Bus routes, train timetables, and transport options from your location — voice-guided across the island.</p><div class="tags"><span class="tag">Bus</span><span class="tag">Train</span></div><div class="go">↗</div></div>
+      </div>
+    </div>
+
+    <div id="nation-civic" class="tab-content">
+      <div class="grid g3">
+        <div class="card" style="--ca:var(--sky)"><div class="ic">🗳️</div><div class="kx">CIVIC · 01</div><h3>Election Information</h3><p>Voter registration, polling stations, candidate info, and procedures — neutral, verified, and multilingual.</p><div class="tags"><span class="tag">Elections</span><span class="tag">Neutral</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--sky)"><div class="ic">🌊</div><div class="kx">CIVIC · 02</div><h3>Disaster Preparedness</h3><p>Flood evacuation routes, cyclone warnings, landslide zones, and relief coordination — real-time life-saving alerts.</p><div class="tags"><span class="tag">Floods</span><span class="tag">Evacuation</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--sky)"><div class="ic">🌿</div><div class="kx">CIVIC · 03</div><h3>Environment & Heritage</h3><p>National park info, wildlife zones, UNESCO heritage sites, and environmental reporting for citizens.</p><div class="tags"><span class="tag">Wildlife</span><span class="tag">Heritage</span></div><div class="go">↗</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- HEALTHCARE -->
+<section id="healthcare">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Module 03 — Healthcare</div>
+      <h2 class="sec-h2">AI for <span class="serif-em">Healthcare</span> 🏥</h2>
+      <p class="sec-p">Reducing hospital overload and improving patient guidance — voice-powered, 24/7, in all three languages.</p>
+    </div>
+    <div class="grid g3 reveal">
+      <div class="card" style="--ca:var(--crimson)"><div class="ic">🩺</div><div class="kx">HEALTH · 01</div><h3>Patient Voice Guidance</h3><p>Navigate hospitals, find wards, understand procedures, and get appointment info — all by voice, in your language.</p><div class="tags"><span class="tag">Navigation</span><span class="tag">Appointments</span></div><div class="go">↗</div></div>
+      <div class="card" style="--ca:var(--crimson)"><div class="ic">💊</div><div class="kx">HEALTH · 02</div><h3>Medicine Information</h3><p>Medicine lookups, usage explanations, dosage reminders, and interaction info — non-diagnostic, safety-first.</p><div class="tags"><span class="tag">Medicines</span><span class="tag">Safety</span></div><div class="go">↗</div></div>
+      <div class="card" style="--ca:var(--crimson)"><div class="ic">🚑</div><div class="kx">HEALTH · 03</div><h3>Emergency First Aid</h3><p>Voice-guided first aid — CPR, burns, choking, snakebites — in Sinhala and Tamil for critical moments.</p><div class="tags"><span class="tag">First Aid</span><span class="tag">CPR</span></div><div class="go">↗</div></div>
+      <div class="card" style="--ca:var(--crimson)"><div class="ic">🧠</div><div class="kx">HEALTH · 04</div><h3>Mental Health Support</h3><p>Emotional wellness guidance, hotlines, stress management, and safe listening — compassionate, confidential.</p><div class="tags"><span class="tag">Wellness</span><span class="tag">Confidential</span></div><div class="go">↗</div></div>
+      <div class="card" style="--ca:var(--crimson)"><div class="ic">🤰</div><div class="kx">HEALTH · 05</div><h3>Maternal & Child Health</h3><p>Pregnancy guidance, child vaccination schedules, nutrition advice, and midwife contacts — supporting mothers.</p><div class="tags"><span class="tag">Maternal</span><span class="tag">Vaccines</span></div><div class="go">↗</div></div>
+      <div class="card" style="--ca:var(--crimson)"><div class="ic">🏥</div><div class="kx">HEALTH · 06</div><h3>Hospital Operations AI</h3><p>For administrators — patient intake automation, bed management, staff scheduling, and Ministry reporting.</p><div class="tags"><span class="tag">Admin</span><span class="tag">Operations</span></div><div class="go">↗</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- AUTOMATION -->
+<section id="automation">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Module 04 — Automation</div>
+      <h2 class="sec-h2">Realtime AI <span class="serif-em">Automation</span> ⚙️</h2>
+      <p class="sec-p">End-to-end workflow automation and business intelligence — helping Sri Lankan businesses operate at 10× speed.</p>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab active" onclick="switchTab('auto','business')">🏢 Business</button>
+      <button class="tab" onclick="switchTab('auto','workflow')">⚡ Workflow</button>
+      <button class="tab" onclick="switchTab('auto','intelligence')">🤖 Intelligence</button>
+    </div>
+    <div id="auto-business" class="tab-content active">
+      <div class="grid g4">
+        <div class="card" style="--ca:var(--crimson)"><div class="ic">🧾</div><div class="kx">BIZ · 01</div><h3>Invoice & Billing AI</h3><p>Auto-generate invoices, track payments, send reminders, and reconcile accounts — no manual bookkeeping.</p><div class="tags"><span class="tag">Invoices</span><span class="tag">Accounting</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--crimson)"><div class="ic">📦</div><div class="kx">BIZ · 02</div><h3>Smart Inventory</h3><p>AI monitors stock, predicts demand, triggers reorder alerts, and recommends optimal purchase quantities.</p><div class="tags"><span class="tag">Stock</span><span class="tag">Demand AI</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--crimson)"><div class="ic">🤝</div><div class="kx">BIZ · 03</div><h3>Customer Voice Bot</h3><p>Deploy a 24/7 voice AI agent — handling queries, complaints, and bookings for your business automatically.</p><div class="tags"><span class="tag">Service</span><span class="tag">Voice Bot</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--crimson)"><div class="ic">👥</div><div class="kx">BIZ · 04</div><h3>HR & Payroll</h3><p>Staff scheduling, leave management, payroll computation, and EPF/ETF calculations — automated and accurate.</p><div class="tags"><span class="tag">HR</span><span class="tag">EPF/ETF</span></div><div class="go">↗</div></div>
+      </div>
+    </div>
+    <div id="auto-workflow" class="tab-content">
+      <div class="grid g4">
+        <div class="card" style="--ca:var(--gold)"><div class="ic">🔄</div><div class="kx">WF · 01</div><h3>Task Prioritization</h3><p>AI analyzes your team's workload, deadlines, and priorities — then assigns and sequences tasks for max output.</p><div class="tags"><span class="tag">Tasks</span><span class="tag">Teams</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--gold)"><div class="ic">📋</div><div class="kx">WF · 02</div><h3>Document Automation</h3><p>Smart contract drafting, document routing, approval workflows, and digital signatures — paperless operations.</p><div class="tags"><span class="tag">Contracts</span><span class="tag">Approvals</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--gold)"><div class="ic">🎙</div><div class="kx">WF · 03</div><h3>Meeting Intelligence</h3><p>Auto-transcribe meetings, extract action items, assign owners, and send follow-up summaries to attendees.</p><div class="tags"><span class="tag">Meetings</span><span class="tag">Transcription</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--gold)"><div class="ic">📊</div><div class="kx">WF · 04</div><h3>Real-Time KPI Dashboard</h3><p>Live business metrics, performance tracking, anomaly alerts, and automated executive reports — always current.</p><div class="tags"><span class="tag">Analytics</span><span class="tag">KPIs</span></div><div class="go">↗</div></div>
+      </div>
+    </div>
+    <div id="auto-intelligence" class="tab-content">
+      <div class="grid g3">
+        <div class="card" style="--ca:var(--plasma)"><div class="ic">💡</div><div class="kx">INT · 01</div><h3>Smart Recommendations</h3><p>AI analyzes sales, behavior, and market trends — then recommends the best products, pricing, and promotions.</p><div class="tags"><span class="tag">Pricing</span><span class="tag">Recs</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--plasma)"><div class="ic">🔮</div><div class="kx">INT · 02</div><h3>Predictive Analytics</h3><p>Forecast sales, customer churn, inventory needs, and revenue — months ahead — with AI predictive models.</p><div class="tags"><span class="tag">Forecasting</span><span class="tag">Predictions</span></div><div class="go">↗</div></div>
+        <div class="card" style="--ca:var(--plasma)"><div class="ic">🏆</div><div class="kx">INT · 03</div><h3>Competitor Benchmarking</h3><p>AI tracks local market competitors, analyzes strategies, and suggests how to position your business to win.</p><div class="tags"><span class="tag">Market Intel</span><span class="tag">Competitive</span></div><div class="go">↗</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Module 05 — Communication & Research</div>
+      <h2 class="sec-h2">AI Communication & <span class="serif-em">Research</span> 🔬</h2>
+      <p class="sec-p">Professional-grade writing, research, and creative tools — empowering every Sri Lankan to create like a pro.</p>
+    </div>
+    <div class="grid g3 reveal">
+      <div class="card" style="--ca:var(--jade)"><div class="ic">✉️</div><div class="kx">COMM · 01</div><h3>Voice-to-Email</h3><p>Speak your message and Sri AI converts it to a perfectly formatted professional email — and sends it.</p><div class="tags"><span class="tag">Email</span><span class="tag">Voice</span></div><div class="go">↗</div></div>
+      <div class="card" style="--ca:var(--gold)"><div class="ic">📖</div><div class="kx">COMM · 02</div><h3>Research Summarizer</h3><p>Upload a document or paste a URL. Sri AI reads it and gives a clear, concise summary with key points in 30s.</p><div class="tags"><span class="tag">Summarize</span><span class="tag">Documents</span></div><div class="go">↗</div></div>
+      <div class="card" style="--ca:var(--crimson)"><div class="ic">📑</div><div class="kx">COMM · 03</div><h3>Proposal & Report Writer</h3><p>Business proposals, project reports, tender documents, and executive summaries — pro quality in minutes.</p><div class="tags"><span class="tag">Proposals</span><span class="tag">Tenders</span></div><div class="go">↗</div></div>
+      <div class="card" style="--ca:var(--plasma)"><div class="ic">🎨</div><div class="kx">COMM · 04</div><h3>Creative & Visual AI</h3><p>AI-generated social posts, business flyers, product images, and ad creative — in minutes, brand-aware.</p><div class="tags"><span class="tag">Image AI</span><span class="tag">Ads</span></div><div class="go">↗</div></div>
+      <div class="card" style="--ca:var(--sky)"><div class="ic">🌐</div><div class="kx">COMM · 05</div><h3>Multilingual Translation</h3><p>Translate documents, messages, and speeches between Sinhala, Tamil, and English — with full cultural context.</p><div class="tags"><span class="tag">Sinhala</span><span class="tag">Tamil</span></div><div class="go">↗</div></div>
+      <div class="card" style="--ca:var(--jade)"><div class="ic">📺</div><div class="kx">COMM · 06</div><h3>Content & Script Writer</h3><p>YouTube scripts, TikTok captions, podcast outlines, and blog posts — written in your brand's voice and style.</p><div class="tags"><span class="tag">YouTube</span><span class="tag">Blog</span></div><div class="go">↗</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- VOICE -->
+<section id="voice">
+  <div class="container">
+    <div class="voice">
+      <div class="reveal">
+        <div class="eyebrow">Core Feature</div>
+        <h2>Voice-to-Voice<br><span class="serif-em">AI Assistant</span></h2>
+        <p>Speak naturally in Sinhala, Tamil, or English. Sri AI understands you, responds with voice, and never makes you type again — the most advanced voice AI ever built for Sri Lanka.</p>
+        <div class="modes">
+          <div class="mode active" onclick="setVoiceMode('push',this)"><span class="mi">👆</span><span class="mt">Push to Talk</span></div>
+          <div class="mode" onclick="setVoiceMode('continuous',this)"><span class="mi">🎙</span><span class="mt">Always On</span></div>
+          <div class="mode" onclick="setVoiceMode('command',this)"><span class="mi">⌨️</span><span class="mt">Commands</span></div>
+          <div class="mode" onclick="setVoiceMode('broadcast',this)"><span class="mi">📡</span><span class="mt">Broadcast</span></div>
+        </div>
+      </div>
+      <div class="orbwrap reveal" style="transition-delay:.15s">
+        <div class="orb" id="mainOrb" onclick="toggleVoice()">🎙</div>
+        <div class="wave" id="waveform" style="opacity:.3"></div>
+        <div class="orb-st" id="orbStatus">Tap to speak</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- LANGUAGES -->
+<section>
+  <div class="container">
+    <div class="sec-head ctr reveal">
+      <div class="eyebrow ctr">Multilingual</div>
+      <h2 class="sec-h2">Speaks <span class="serif-em">your language</span></h2>
+      <p class="sec-p">Native understanding — not just translation. Sri AI thinks in Sinhala, speaks in Tamil, and writes in English, with full cultural context.</p>
+    </div>
+    <div class="langs reveal">
+      <div class="langc active" onclick="setLang(this,'si')"><div class="fl">🇱🇰</div><div class="nm">සිංහල</div><div class="sm">"ඔබේ ප්‍රශ්නය සිංහලෙන් අසන්න"</div></div>
+      <div class="langc" onclick="setLang(this,'en')"><div class="fl">🌐</div><div class="nm">English</div><div class="sm">"Ask your question in English"</div></div>
+      <div class="langc" onclick="setLang(this,'ta')"><div class="fl">🇮🇳</div><div class="nm">தமிழ்</div><div class="sm">"உங்கள் கேள்வியை தமிழில் கேளுங்கள்"</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ROADMAP -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Growth Strategy</div>
+      <h2 class="sec-h2">Our <span class="serif-em">roadmap</span></h2>
+    </div>
+    <div class="road reveal">
+      <div class="rl"></div>
+      <div class="phases">
+        <div class="phase"><div class="pd" style="background:var(--jade);box-shadow:0 0 16px var(--jade)"></div><div class="pk">PHASE 01</div><h4>Education AI</h4><div class="pt">Q1–Q2 2025</div><ul><li>Student tutor</li><li>Teacher tools</li><li>Exam creator</li><li>3 languages</li></ul></div>
+        <div class="phase"><div class="pd" style="background:var(--gold);box-shadow:0 0 16px var(--gold)"></div><div class="pk">PHASE 02</div><h4>Nation AI</h4><div class="pt">Q3–Q4 2025</div><ul><li>Voice news</li><li>Govt. services</li><li>Emergency SOS</li><li>Location AI</li></ul></div>
+        <div class="phase"><div class="pd" style="background:var(--crimson);box-shadow:0 0 16px var(--crimson)"></div><div class="pk">PHASE 03</div><h4>Healthcare</h4><div class="pt">Q1–Q2 2026</div><ul><li>Patient guidance</li><li>Hospital ops</li><li>Emergency AI</li><li>Mental health</li></ul></div>
+        <div class="phase"><div class="pd" style="background:var(--plasma);box-shadow:0 0 16px var(--plasma)"></div><div class="pk">PHASE 04</div><h4>Automation</h4><div class="pt">Q3–Q4 2026</div><ul><li>Business AI</li><li>Workflow tools</li><li>SME platform</li><li>Enterprise</li></ul></div>
+        <div class="phase"><div class="pd" style="background:var(--sky);box-shadow:0 0 16px var(--sky)"></div><div class="pk">PHASE 05</div><h4>South Asia</h4><div class="pt">2027+</div><ul><li>Bangladesh</li><li>Myanmar</li><li>Nepal</li><li>National AI SaaS</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- TECH -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Tech Stack</div>
+      <h2 class="sec-h2">Built with <span class="serif-em">world-class</span> technology</h2>
+      <p class="sec-p">Production-grade, scalable, and offline-capable — architected for national scale from day one.</p>
+    </div>
+    <div class="techcols reveal">
+      <div>
+        <div class="techhead" style="color:var(--jade)">Frontend</div>
+        <div class="pills">
+          <div class="pill"><span class="d" style="background:var(--jade)"></span>React / Next.js</div>
+          <div class="pill"><span class="d" style="background:var(--jade)"></span>Tailwind CSS</div>
+          <div class="pill"><span class="d" style="background:var(--jade)"></span>Framer Motion</div>
+          <div class="pill"><span class="d" style="background:var(--jade)"></span>PWA / Offline</div>
+          <div class="pill"><span class="d" style="background:var(--jade)"></span>TypeScript</div>
+        </div>
+      </div>
+      <div>
+        <div class="techhead" style="color:var(--gold)">AI & Backend</div>
+        <div class="pills">
+          <div class="pill"><span class="d" style="background:var(--gold)"></span>Voice AI Engine</div>
+          <div class="pill"><span class="d" style="background:var(--gold)"></span>NLP (Sinhala/Tamil)</div>
+          <div class="pill"><span class="d" style="background:var(--gold)"></span>Node.js API</div>
+          <div class="pill"><span class="d" style="background:var(--gold)"></span>PostgreSQL</div>
+          <div class="pill"><span class="d" style="background:var(--gold)"></span>Redis Cache</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ETHICS -->
+<section>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Trust & Safety</div>
+      <h2 class="sec-h2">Built on <span class="serif-em">ethics</span> & trust</h2>
+    </div>
+    <div class="ethics reveal">
+      <div class="eth"><div class="ei">🔒</div><h3>Privacy First</h3><p>Your voice data stays in Sri Lanka. No data sold to foreign companies. Local infrastructure, local control, national sovereignty.</p></div>
+      <div class="eth"><div class="ei">🛡️</div><h3>Responsible AI</h3><p>AI that refuses harmful requests, maintains neutrality on sensitive topics, and always places citizen wellbeing first.</p></div>
+      <div class="eth"><div class="ei">🌍</div><h3>Inclusive Design</h3><p>Designed for all literacy levels, ages, and communities — from Colombo's tech hubs to the most remote village in Uva.</p></div>
+      <div class="eth"><div class="ei">🏛️</div><h3>Government Compliant</h3><p>Future-ready for Sri Lanka's national data protection legislation and international AI governance frameworks.</p></div>
+      <div class="eth"><div class="ei">🤝</div><h3>Community Driven</h3><p>Built with input from teachers, doctors, farmers, and citizens — reflecting the needs of real Sri Lankans.</p></div>
+      <div class="eth"><div class="ei">⚡</div><h3>Offline Capable</h3><p>Critical features work without internet. In Sri Lanka's rural zones, connectivity can't be a barrier to AI.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="sec-head ctr reveal">
+      <div class="eyebrow ctr">Plans</div>
+      <h2 class="sec-h2">Simple, fair <span class="serif-em">pricing</span></h2>
+      <p class="sec-p">Flexible plans for individuals, institutions, and enterprises. Every plan includes voice AI and multilingual support.</p>
+    </div>
+    <div class="tiers reveal">
+      <div class="tier">
+        <div class="tn">Citizens</div>
+        <div class="tp">Free</div>
+        <div class="tper">Forever, for basic access</div>
+        <ul>
+          <li><span class="ck">✓</span>Voice search & Q&A</li>
+          <li><span class="ck">✓</span>Government service guides</li>
+          <li><span class="ck">✓</span>Emergency SOS</li>
+          <li><span class="ck">✓</span>Basic education help</li>
+          <li><span class="ck">✓</span>News in Sinhala & Tamil</li>
+        </ul>
+        <button class="tier-btn" disabled>Get Started</button>
+        <div class="m-foot"><span class="soon">⏳ Coming Soon</span></div>
+      </div>
+      <div class="tier feat">
+        <div class="badge-pop">Most Popular</div>
+        <div class="tn">Education Pro</div>
+        <div class="tp">LKR 990<span>/mo</span></div>
+        <div class="tper">Per teacher or student</div>
+        <ul>
+          <li><span class="ck">✓</span>Full AI tutor access</li>
+          <li><span class="ck">✓</span>Unlimited exam paper creation</li>
+          <li><span class="ck">✓</span>Lesson plan generator</li>
+          <li><span class="ck">✓</span>Analytics dashboard</li>
+          <li><span class="ck">✓</span>All 3 language modes</li>
+          <li><span class="ck">✓</span>Priority voice AI</li>
+        </ul>
+        <button class="tier-btn" disabled>Get Started</button>
+        <div class="m-foot"><span class="soon">⏳ Coming Soon</span></div>
+      </div>
+      <div class="tier">
+        <div class="tn">Enterprise</div>
+        <div class="tp">Custom</div>
+        <div class="tper">Government & large institutions</div>
+        <ul>
+          <li><span class="ck">✓</span>All modules included</li>
+          <li><span class="ck">✓</span>Custom AI training</li>
+          <li><span class="ck">✓</span>Dedicated infrastructure</li>
+          <li><span class="ck">✓</span>API access & integrations</li>
+          <li><span class="ck">✓</span>24/7 dedicated support</li>
+          <li><span class="ck">✓</span>SLA & compliance</li>
+        </ul>
+        <button class="tier-btn" disabled>Contact Us</button>
+        <div class="m-foot"><span class="soon">⏳ Coming Soon</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <div class="sec-head ctr reveal">
+      <div class="eyebrow ctr">FAQ</div>
+      <h2 class="sec-h2">Questions, <span class="serif-em">answered</span></h2>
+    </div>
+    <div class="faq reveal">
+      <div class="qa" onclick="toggleFaq(this)"><div class="q">Is Sri AI free to use?<span class="cv">▾</span></div><div class="a"><div class="a-in">Yes! The core features — government service guides, emergency SOS, voice news, and basic education help — will always be free for every Sri Lankan citizen. Advanced features like the full AI tutor and exam paper creator will be available under paid plans for teachers and institutions.</div></div></div>
+      <div class="qa" onclick="toggleFaq(this)"><div class="q">Does it work without internet?<span class="cv">▾</span></div><div class="a"><div class="a-in">Sri AI is built as a Progressive Web App (PWA) with offline-first design. Critical features like emergency contacts, first aid guidance, and cached government information will be accessible without an internet connection. AI-powered features require connectivity.</div></div></div>
+      <div class="qa" onclick="toggleFaq(this)"><div class="q">Is my voice data private and secure?<span class="cv">▾</span></div><div class="a"><div class="a-in">Absolutely. Sri AI is built with a privacy-first architecture. Your voice data is processed locally where possible, stored only in Sri Lanka-based infrastructure, and never sold to third parties. We comply with all applicable data protection regulations and are building toward full national data sovereignty.</div></div></div>
+      <div class="qa" onclick="toggleFaq(this)"><div class="q">Which languages does Sri AI support?<span class="cv">▾</span></div><div class="a"><div class="a-in">Sri AI natively supports Sinhala, Tamil, and English across all features — including voice input and output. This is not simple translation; our AI models are trained to understand the nuances, idioms, and cultural context of all three languages as they are actually spoken in Sri Lanka.</div></div></div>
+      <div class="qa" onclick="toggleFaq(this)"><div class="q">When will Sri AI launch publicly?<span class="cv">▾</span></div><div class="a"><div class="a-in">We are currently in development and closed beta. The Education AI module is our first public launch target, planned for Q2 2025. You can join the waitlist by registering your email — beta users get early access and lifetime discounts on paid plans.</div></div></div>
+      <div class="qa" onclick="toggleFaq(this)"><div class="q">Can Sri AI diagnose medical conditions?<span class="cv">▾</span></div><div class="a"><div class="a-in">No. Sri AI is not a medical diagnostic tool and will never claim to be. Our Healthcare AI provides guidance, information, and navigation — helping citizens find the right services, understand medicine usage, and access emergency help. All medical decisions must be made by qualified professionals.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2>Join the <span class="serif-em">waitlist</span></h2>
+      <p>Be the first to access Sri AI when we launch. Early registrants get free beta access and lifetime discounts.</p>
+      <div class="nl">
+        <input type="email" id="nlEmail" placeholder="your@email.com">
+        <button onclick="joinWaitlist()">Join Waitlist →</button>
+      </div>
+      <p class="nl-note">2,800+ already on the list · No spam · Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="f-top">
+      <div class="f-brand">
+        <a href="#home" class="logo"><svg viewBox="0 0 36 36" fill="none" width="30" height="30"><circle cx="18" cy="18" r="17" stroke="url(#lf)" stroke-width="1.4"/><path d="M8 18 Q18 6 28 18 Q18 30 8 18Z" fill="url(#lf)" opacity=".7"/><circle cx="18" cy="18" r="5" fill="url(#lf)"/><defs><linearGradient id="lf" x1="0" y1="0" x2="36" y2="36"><stop offset="0%" stop-color="#23c19a"/><stop offset="100%" stop-color="#e7c275"/></linearGradient></defs></svg><span class="lt">Sri <b>AI</b></span></a>
+        <p>Sri Lanka's national AI platform — built with pride, designed for every citizen, powered by the future. ශ්‍රී ලංකාවේ ජාතික AI වේදිකාව.</p>
+        <div class="socs"><div class="soc">𝕏</div><div class="soc">in</div><div class="soc">f</div><div class="soc">◎</div></div>
+      </div>
+      <div class="f-col"><h5>Platform</h5><a href="#education">Education AI</a><a href="#nation">Nation AI</a><a href="#healthcare">Healthcare AI</a><a href="#automation">Automation</a><a href="#research">Research AI</a><a href="#voice">Voice Assistant</a></div>
+      <div class="f-col"><h5>Languages</h5><a href="#">සිංහල Interface</a><a href="#">தமிழ் Interface</a><a href="#">English Interface</a><a href="#">Voice in 3 Languages</a></div>
+      <div class="f-col"><h5>Company</h5><a href="#">About Sri AI</a><a href="#">Our Mission</a><a href="#">Ethics Charter</a><a href="#">Investors</a><a href="#">Careers</a></div>
+      <div class="f-col"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Data Protection</a><a href="#">Cookie Policy</a><a href="#">Contact</a></div>
+    </div>
+    <div class="f-bot">
+      <p>© 2025 SRI AI PVT LTD · Built with 🤍 in Sri Lanka 🇱🇰</p>
+      <p class="ok"><span class="live"></span>ALL SYSTEMS ACTIVE</p>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /shell -->
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authModal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="m-badge">🔐 Coming Soon</div>
+    <button class="m-x" onclick="closeModal()">✕</button>
+    <div class="m-tabs">
+      <button class="mt active" id="tl" onclick="switchModalTab('login')">Login</button>
+      <button class="mt" id="tr" onclick="switchModalTab('register')">Register</button>
+    </div>
+    <div id="ml">
+      <div class="m-title">Welcome back</div>
+      <div class="m-sub">Sign in to your Sri AI account.<br>Authentication launches soon.</div>
+      <label class="flbl">Email Address</label><input class="fin" type="email" placeholder="you@example.com" disabled>
+      <label class="flbl">Password</label><input class="fin" type="password" placeholder="••••••••" disabled>
+      <button class="fbtn" disabled>Login to Sri AI</button>
+      <div class="m-foot" style="margin-top:14px"><span class="soon">⏳ Authentication launching soon</span></div>
+    </div>
+    <div id="mr" style="display:none">
+      <div class="m-title">Create account</div>
+      <div class="m-sub">Join Sri Lanka's national AI platform.<br>Registration opens soon.</div>
+      <label class="flbl">Email Address</label><input class="fin" type="email" placeholder="you@example.com" disabled>
+      <label class="flbl">Password</label><input class="fin" type="password" placeholder="••••••••" disabled>
+      <label class="flbl">Confirm Password</label><input class="fin" type="password" placeholder="••••••••" disabled>
+      <button class="fbtn" disabled>Create Account</button>
+      <div class="m-foot" style="margin-top:14px"><span class="soon">⏳ Registration launching soon</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="notifs" id="notifWrap"></div>
+<div class="idea" id="ideaBox"></div>
+
+<script>
+/* nav scroll */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
+
+/* marquee strip */
+const stripItems=['Voice-First','Sinhala · Tamil · English','22M+ Citizens','5 AI Modules','40+ Use Cases','PWA · Offline','National AI as a Service','Blueprint for 100+ Nations'];
+const strip=document.getElementById('strip');
+let stripHTML='';for(let r=0;r<2;r++){stripItems.forEach(s=>stripHTML+=`<div class="strip-item"><b>◈</b> ${s}</div>`)}
+strip.innerHTML=stripHTML;
+
+/* waveform */
+const wf=document.getElementById('waveform');
+for(let i=0;i<24;i++){const b=document.createElement('i');b.style.animationDelay=(i*.06)+'s';b.style.animationDuration=(.7+Math.random()*.8)+'s';wf.appendChild(b)}
+
+/* counters */
+function countUp(id,target,suf=''){const el=document.getElementById(id);let c=0;const st=setInterval(()=>{c=Math.min(c+target/55,target);el.textContent=Math.round(c)+suf;if(c>=target)clearInterval(st)},28)}
+setTimeout(()=>{countUp('s1',5,'');countUp('s2',3,'');countUp('s3',40,'+');countUp('s4',2800,'+')},500);
+function animBig(){document.querySelectorAll('.bn[data-count]').forEach(el=>{const t=+el.getAttribute('data-count'),suf=el.getAttribute('data-suffix')||'';let c=0;const st=setInterval(()=>{c=Math.min(c+Math.max(t/50,.5),t);el.textContent=Math.round(c)+suf;if(c>=t){el.textContent=t+suf;clearInterval(st)}},30)})}
+
+/* reveal */
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');if(e.target.querySelector&&e.target.querySelector('.bn'))animBig();ro.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* tabs */
+function switchTab(group,tab){
+  document.querySelectorAll(`[id^="${group}-"]`).forEach(el=>el.classList.remove('active'));
+  const active=document.getElementById(`${group}-${tab}`);if(active)active.classList.add('active');
+  const tabs=active?.closest('section')?.querySelectorAll('.tab');
+  if(tabs){tabs.forEach(t=>t.classList.remove('active'));const idx=[...tabs].findIndex(t=>t.getAttribute('onclick')?.includes("'"+tab+"'"));if(idx>=0)tabs[idx].classList.add('active')}
+}
+
+/* voice */
+let voiceOn=false;
+const orb=document.getElementById('mainOrb'),orbSt=document.getElementById('orbStatus'),wfEl=document.getElementById('waveform'),vBtn=document.getElementById('voiceBtn');
+function toggleVoice(){voiceOn=!voiceOn;
+  if(voiceOn){orb.style.boxShadow='0 0 90px -10px var(--jade)';orb.textContent='🔴';orbSt.textContent='Listening…';wfEl.style.opacity='1';vBtn.classList.add('on');notify('🎙','Voice Active','Listening — speak in Sinhala, Tamil, or English','var(--jade)',4500);setTimeout(()=>{if(voiceOn)toggleVoice()},9000);}
+  else{orb.style.boxShadow='';orb.textContent='🎙';orbSt.textContent='Tap to speak';wfEl.style.opacity='.3';vBtn.classList.remove('on')}}
+function setVoiceMode(m,el){document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));el.classList.add('active');const n={push:'Push-to-Talk',continuous:'Always-On Listening',command:'Command Mode',broadcast:'Broadcast Mode'};notify('⚙️','Mode Changed','Switched to '+n[m],'var(--gold)',3000)}
+
+/* search */
+const chips=['Create O/L exam paper 📝','News in Sinhala 🗞','Nearest government office 🏛','Write a business email ✉️','Homework help 📚','Hospital near me 🏥','Translate to Tamil 🌐','Nearest pharmacy 💊','A/L past papers 📑','Business proposal writer 📋','Summarize document 📖','Legal guidance ⚖️','Emergency contacts 🚨','Write a social media post 📱'];
+function fillSearch(b){const s=document.getElementById('mainSearch');s.value=b.textContent.replace(/[^\w\s]/gi,'').trim();s.focus()}
+function doSearch(){const q=document.getElementById('mainSearch').value.trim();if(!q){notify('⚠️','Empty Search','Type or say something first!','var(--gold)',2500);return}notify('🤖','Processing…','"'+q.slice(0,42)+(q.length>42?'…':'')+'"','var(--jade)',3500);rotateChips()}
+document.getElementById('mainSearch').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+function rotateChips(){document.querySelectorAll('.chip').forEach((c,i)=>{c.style.opacity='0';c.style.transform='translateY(6px)';setTimeout(()=>{c.textContent=chips[Math.floor(Math.random()*chips.length)];c.style.transition='all .4s';c.style.opacity='1';c.style.transform='none'},i*45+180)})}
+
+/* language */
+const langs=['🇱🇰 EN','🇱🇰 SI','🇮🇳 TA'];let li=0;
+function cycleLang(){li=(li+1)%3;document.getElementById('langToggle').textContent=langs[li];const n=['English','සිංහල','தமிழ்'];notify('🌐','Language Changed','Interface: '+n[li],'var(--jade)',2500)}
+function setLang(el,code){document.querySelectorAll('.langc').forEach(c=>c.classList.remove('active'));el.classList.add('active');const n={si:'සිංහල',en:'English',ta:'தமிழ்'};notify('🌐','Language Set','AI will respond in '+n[code],'var(--jade)',2500)}
+
+/* modal */
+function openModal(t){document.getElementById('authModal').classList.add('open');switchModalTab(t)}
+function closeModal(){document.getElementById('authModal').classList.remove('open')}
+function closeModalOutside(e){if(e.target===document.getElementById('authModal'))closeModal()}
+function switchModalTab(t){document.getElementById('tl').classList.toggle('active',t==='login');document.getElementById('tr').classList.toggle('active',t==='register');document.getElementById('ml').style.display=t==='login'?'block':'none';document.getElementById('mr').style.display=t==='register'?'block':'none'}
+
+/* faq */
+function toggleFaq(el){const o=el.classList.contains('open');document.querySelectorAll('.qa.open').forEach(f=>f.classList.remove('open'));if(!o)el.classList.add('open')}
+
+/* waitlist */
+function joinWaitlist(){const e=document.getElementById('nlEmail').value.trim();if(!e||!e.includes('@')){notify('⚠️','Invalid Email','Please enter a valid email address','var(--gold)',3000);return}notify('🎉',"You're on the list!","We'll notify you the moment Sri AI launches. Thank you!",'var(--jade)',6000);document.getElementById('nlEmail').value=''}
+
+/* notifications */
+let nid=0;
+function notify(icon,title,text,color='var(--jade)',dur=5000){const id='n'+(++nid);const w=document.getElementById('notifWrap');const n=document.createElement('div');n.className='nt';n.id=id;n.style.setProperty('--nc',color);n.innerHTML=`<div class="nti">${icon}</div><div style="flex:1"><div class="ntt">${title}</div><div class="ntx">${text}</div></div><button class="ntc" onclick="dismissN('${id}')">✕</button><div class="ntbar" style="animation-duration:${dur}ms"></div>`;n.onclick=()=>dismissN(id);w.appendChild(n);setTimeout(()=>dismissN(id),dur)}
+function dismissN(id){const n=document.getElementById(id);if(!n)return;n.classList.add('out');setTimeout(()=>n.remove(),400)}
+const smartN=[{i:'🎓',t:'Education AI',tx:'Generate a full O/L exam in seconds — free in beta!',c:'var(--jade)'},{i:'🇱🇰',t:'Nation AI',tx:'Ask "Where is the nearest DS office?" by voice',c:'var(--gold)'},{i:'🎙',t:'Voice Mode',tx:'Tap the mic to activate voice AI now',c:'var(--jade)'},{i:'✉️',t:'Voice-to-Email',tx:'Speak your email and Sri AI writes and sends it!',c:'var(--plasma)'},{i:'🏥',t:'Healthcare AI',tx:'Hospital navigation and medicine info in Sinhala',c:'var(--crimson)'},{i:'🌐',t:'3 Languages',tx:'Native Sinhala, Tamil & English — not translated',c:'var(--jade)'},{i:'📱',t:'Install as App',tx:'Sri AI is a PWA — install for offline access!',c:'var(--gold)'},{i:'💡',t:'Did You Know?',tx:"Sri Lanka's first national AI platform, ever",c:'var(--jade)'}];
+let sni=0;
+setTimeout(()=>{notify(smartN[0].i,smartN[0].t,smartN[0].tx,smartN[0].c,6500);sni=1;setInterval(()=>{const n=smartN[sni%smartN.length];notify(n.i,n.t,n.tx,n.c,7000);sni++},15000)},2400);
+
+/* idea popups */
+const ideaData={'student-tutor':['Ask: "Explain photosynthesis in Sinhala" and hear it instantly →','24/7 voice tutor — never study alone again →'],'past-papers':['Say: "Solve this A/L chemistry question" and get the answer →','10 years of past papers analyzed by AI →'],'homework':['Photo your homework and ask Sri AI to explain step by step →']};
+let ideaTimer=null;
+function showIdea(card,type){clearTimeout(ideaTimer);const box=document.getElementById('ideaBox');const ideas=ideaData[type]||['Explore this feature →'];const idea=ideas[Math.floor(Math.random()*ideas.length)];const r=card.getBoundingClientRect();box.innerHTML=`<div class="it">${idea}</div><span class="ic2">Try this feature →</span>`;box.style.display='block';let top=r.bottom+scrollY+18,left=r.left+scrollX;if(left+290>innerWidth)left=innerWidth-300;box.style.top=top+'px';box.style.left=left+'px';ideaTimer=setTimeout(()=>box.style.display='none',4200)}
+document.addEventListener('click',e=>{if(!e.target.closest('.clickable')&&!e.target.closest('#ideaBox'))document.getElementById('ideaBox').style.display='none'});
+
+/* keyboard */
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('mainSearch').focus()}if(e.key==='Escape'){closeModal();if(voiceOn)toggleVoice()}});
+</script>
+</body>
+</html>
